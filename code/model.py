@@ -189,7 +189,8 @@ class BART(nn.Module):
             x = layer(x, src_key_padding_mask=m)
         return self.enc_norm(x)
 
-    def decode_step(self, decoder_input, decoder_pad_mask, memory, memory_pad_mask):
+    def decode_step(self, decoder_input, decoder_pad_mask, memory, memory_pad_mask,
+                    return_hidden=False):
         x = self._construct_input(decoder_input)
         dmask = decoder_pad_mask.transpose(0, 1)
         mmask = memory_pad_mask.transpose(0, 1)
@@ -198,6 +199,8 @@ class BART(nn.Module):
             x = layer(x, memory, tgt_mask=tgt_mask,
                       memory_key_padding_mask=mmask, tgt_key_padding_mask=dmask)
         h = self.dec_norm(x)
+        if return_hidden:
+            return self.token_fc(h), h
         return self.token_fc(h)
 
     def forward(self, encoder_input, encoder_pad_mask, decoder_input, decoder_pad_mask):

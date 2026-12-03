@@ -1,10 +1,15 @@
 __pycache__/
 *.pyc
 *.npy
+*.bak
 runs/
 *.log
 .ipynb_checkpoints/
+.ruff_cache/
+@eaDir/
 
 # large release assets (distributed via GitHub Releases, not stored in git)
 data/interpat_14m.parquet
+data/mnk_data.sdf
+data/trpa1_data.sdf
 weights/patentchemist/best.ckpt

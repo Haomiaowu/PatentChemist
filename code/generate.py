@@ -12,8 +12,11 @@ from __future__ import annotations
 
 import argparse
 import os
+import random
 import sys
 import time
+
+import numpy as np
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
@@ -178,7 +181,10 @@ def main():
         ap.error("provide --smiles or --smiles-file")
     seeds = [args.smiles] if args.smiles else [ln.strip() for ln in open(args.smiles_file) if ln.strip()]
 
+    random.seed(args.seed)
+    np.random.seed(args.seed)
     torch.manual_seed(args.seed)
+    torch.cuda.manual_seed_all(args.seed)
     model, tok = load_model(args.ckpt, args.vocab, args.device)
     ladder = tuple(int(x) for x in args.ladder.split(","))
 

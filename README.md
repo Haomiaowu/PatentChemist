@@ -23,6 +23,32 @@ python generate.py --smiles "CC(=O)Oc1ccccc1C(=O)O" --n 1000 --out analogs.csv
 
 A single consumer-grade GPU (≥16 GB) is sufficient; CPU works but is slow.
 
+## Pre-training corpus
+
+```bash
+cd code
+python build_pretrain_corpus.py \
+  --compounds <compounds.parquet> \
+  --test <test_plain.pkl> \
+  --dev <dev_1000.parquet> \
+  --out ../data/pretrain_corpus_v5.smi
+```
+
+The script filters by molecular weight, canonicalizes and deduplicates SMILES, and excludes molecules present in the test or development split.
+
+## ZINC-trained FUDGE discriminator
+
+```bash
+cd code
+python train_fudge_zinc.py \
+  --zinc <zinc.tab> \
+  --ckpt ../weights/patentchemist/best.ckpt \
+  --vocab ../weights/patentchemist/vocab.json \
+  --out runs/zinc_fudge
+```
+
+Pairs are built from ZINC only; the train/validation split is by Murcko scaffold.
+
 ## Training
 
 Fine-tuning inputs are pickled dicts of the form `{"input": [...], "target": [...]}` (directed pairs, `smiles_A → smiles_B`).
@@ -40,6 +66,10 @@ python train.py --train_pkl <train.pkl> --val_pkl <val.pkl> \
 ```
 
 Both scripts save raw `best.pt` and `best.ckpt` (`{state_dict, hyper_parameters}`); the latter is what `train.py` and `generate.py` load.
+
+## Case-study data
+
+`data/TRPA1_patent_compound.csv`, `data/eft508_case_molecules.csv`, `data/trpa1_case_molecules.csv`, `data/mnk_data.sdf`, and `data/trpa1_data.sdf` support the TRPA1 and MNK case studies. The two SDF files are not tracked in Git and are distributed as release assets.
 
 ## License
 

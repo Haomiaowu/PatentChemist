@@ -1,6 +1,4 @@
-# PatentChemist
-
-**Learning Medicinal Chemists’ Design Directions from Patent Molecular Evolution**
+# PatentChemist: Learning Medicinal Chemists’ Design moves from Patent Data
 
 PatentChemist is a BART-style encoder–decoder that generates analogues from a seed SMILES.
 
